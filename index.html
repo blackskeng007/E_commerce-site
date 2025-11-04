@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop - E‑Commerce Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="shop-header">
+        <a class="logo" href="index.html">DemoShop</a>
+        <nav class="shop-nav">
+            <a href="index.html" class="active">Home</a>
+            <a href="cart.html" class="cart-link" aria-label="Cart">
+                Cart <span id="cartCount" class="badge">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="shop-container">
+        <section class="shop-hero">
+            <h1>Find your next favorite gadget</h1>
+            <p>Fast, responsive, and 100% client-side demo.</p>
+            <div class="filters" role="region" aria-label="Filters">
+                <input id="searchInput" class="input" type="search" placeholder="Search products…" aria-label="Search products">
+                <select id="categorySelect" class="input" aria-label="Filter by category">
+                    <option value="all">All categories</option>
+                </select>
+                <select id="sortSelect" class="input" aria-label="Sort products">
+                    <option value="popular">Most popular</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="productGrid" class="grid" aria-live="polite"></section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script>
+        initCartBadge();
+        initListingPage();
+    </script>
+</body>
+</html>
+
+

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - E‑Commerce Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="shop-header">
+        <a class="logo" href="index.html">DemoShop</a>
+        <nav class="shop-nav">
+            <a href="index.html">Home</a>
+            <a href="cart.html" class="cart-link" aria-label="Cart">
+                Cart <span id="cartCount" class="badge">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="shop-container">
+        <h1>Checkout</h1>
+        <form id="checkoutForm" class="checkout-grid" onsubmit="event.preventDefault(); submitOrder();">
+            <section class="card">
+                <h2>Shipping</h2>
+                <div class="grid-2">
+                    <label>Full name<input id="name" required></label>
+                    <label>Email<input id="email" type="email" required></label>
+                    <label>Address<input id="address" required></label>
+                    <label>City<input id="city" required></label>
+                    <label>State<input id="state" required></label>
+                    <label>Postal code<input id="zip" required></label>
+                </div>
+            </section>
+            <section class="card">
+                <h2>Payment</h2>
+                <div class="grid-2">
+                    <label>Card number<input id="card" inputmode="numeric" pattern="[0-9 ]{12,19}" placeholder="4242 4242 4242 4242" required></label>
+                    <label>Name on card<input id="cardname" required></label>
+                    <label>Expiry<input id="expiry" placeholder="MM/YY" required></label>
+                    <label>CVC<input id="cvc" inputmode="numeric" pattern="[0-9]{3,4}" required></label>
+                </div>
+            </section>
+            <aside class="order-summary card">
+                <h2>Order Summary</h2>
+                <div id="orderItems" class="order-items"></div>
+                <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+                <div class="summary-line"><span>Shipping</span><span id="shipping">$0.00</span></div>
+                <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
+                <button class="btn primary" type="submit">Place Order</button>
+            </aside>
+        </form>
+
+        <div id="orderSuccess" class="success hidden" role="status" aria-live="polite">
+            <h2>Thank you! 🎉</h2>
+            <p>Your order has been placed. A confirmation email is on its way.</p>
+            <a class="btn" href="index.html">Continue shopping</a>
+        </div>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script>
+        initCartBadge();
+        initCheckoutPage();
+    </script>
+</body>
+</html>
+
+

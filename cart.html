@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - E‑Commerce Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="shop-header">
+        <a class="logo" href="index.html">DemoShop</a>
+        <nav class="shop-nav">
+            <a href="index.html">Home</a>
+            <a href="cart.html" class="cart-link active" aria-label="Cart">
+                Cart <span id="cartCount" class="badge">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <main class="shop-container">
+        <h1>Your Cart</h1>
+        <section class="cart-layout">
+            <div id="cartItems" class="cart-items" aria-live="polite"></div>
+            <aside class="cart-summary">
+                <div class="summary-line"><span>Subtotal</span><span id="subtotal">$0.00</span></div>
+                <div class="summary-line"><span>Shipping</span><span id="shipping">$0.00</span></div>
+                <div class="summary-line total"><span>Total</span><span id="total">$0.00</span></div>
+                <a id="checkoutBtn" class="btn primary" href="checkout.html">Proceed to Checkout</a>
+            </aside>
+        </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="products.js"></script>
+    <script src="app.js"></script>
+    <script>
+        initCartBadge();
+        initCartPage();
+    </script>
+</body>
+</html>
+
+
